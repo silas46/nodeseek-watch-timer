@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>NodeSeek 计时</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ==================== 主界面 ==================== -->
+      <div id="mainView" class="view">
+        <header class="head">
+          <div class="brand">
+            <span class="mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.4"></circle>
+                <path d="M12 7.4v4.9l3.1 1.9"></path>
+              </svg>
+            </span>
+            <span>NodeSeek 计时</span>
+          </div>
+          <div class="head-right">
+            <span id="date" class="date">今天</span>
+            <button
+              id="theme"
+              class="theme-btn"
+              type="button"
+              title="切换日间/夜间模式"
+              aria-label="切换日间/夜间模式"
+            >
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div id="time" class="time">0:00:00</div>
+          <div id="status" class="status">
+            <span class="dot"></span>
+            <span id="statusText">正在读取…</span>
+          </div>
+        </section>
+
+        <section class="chart-block">
+          <div class="chart-head">
+            <span>近 7 天</span>
+            <span id="weekTotal" class="muted">—</span>
+          </div>
+          <div id="chart" class="chart"></div>
+        </section>
+
+        <section class="rows">
+          <label class="row" for="bgToggle">
+            <span class="row-text">
+              <span class="row-title">切到后台也计时</span>
+              <span class="row-sub">最小化或切到其它标签时继续累计</span>
+            </span>
+            <input id="bgToggle" class="switch" type="checkbox" />
+          </label>
+
+          <button id="overviewBtn" class="overview-btn" type="button">
+            <span class="row-text">
+              <span class="row-title">时长总览</span>
+              <span id="ovSub" class="row-sub">按日期查看每天的停留时长</span>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 6l6 6-6 6"></path>
+            </svg>
+          </button>
+        </section>
+
+        <footer class="foot">停留在 NodeSeek 页面时自动累计 · 数据仅保存在本机</footer>
+      </div>
+
+      <!-- ==================== 观看总览 ==================== -->
+      <div id="overviewView" class="view hidden">
+        <header class="head">
+          <div class="head-left">
+            <button id="backBtn" class="back-btn" type="button" title="返回" aria-label="返回">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6"></path>
+              </svg>
+            </button>
+            <span class="view-title">时长总览</span>
+          </div>
+        </header>
+
+        <section class="summary">
+          <div class="summary-label">累计时长</div>
+          <div id="ovTotal" class="summary-value">—</div>
+          <div id="ovMeta" class="summary-meta">—</div>
+        </section>
+
+        <div id="ovEmpty" class="ov-empty hidden">还没有记录<br />去逛逛 NodeSeek 吧</div>
+        <div id="ovList" class="day-list"></div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
