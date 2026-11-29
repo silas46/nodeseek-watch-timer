@@ -1,4 +1,4 @@
-# NodeSeek 计时
+﻿# NodeSeek 计时
 
 统计你**每天在 NodeSeek（nodeseek.com）停留时长**的浏览器扩展。只要在站内就自动累计，切走就暂停，每天 0 点清零。
 
@@ -6,9 +6,9 @@
 
 | 夜间模式 | 日间模式 |
 | --- | --- |
-| ![夜间模式](dev/preview.png) | ![日间模式](dev/preview-light.png) |
+| ![夜间模式](nodeseek-watch-timer/dev/preview.png) | ![日间模式](nodeseek-watch-timer/dev/preview-light.png) |
 
-![时长总览](dev/preview-overview.png)
+![时长总览](nodeseek-watch-timer/dev/preview-overview.png)
 
 ## 功能
 
@@ -135,16 +135,16 @@ nodeseek-watch-timer/
 需要 Node.js：
 
 ```bash
-node dev/test-background.mjs   # 后台计时/跨天/去重逻辑
-node dev/test-content.mjs      # 页面可见性/后台计时逻辑
-node dev/test-popup-live.mjs   # 弹窗秒表实时性（需先开一个带 --remote-debugging-port 的 Chrome）
-node dev/test-theme.mjs        # 日间/夜间切换（同上）
-node dev/test-overview.mjs     # 时长总览的进入/渲染/返回（同上）
+node nodeseek-watch-timer/dev/test-background.mjs   # 后台计时/跨天/去重逻辑
+node nodeseek-watch-timer/dev/test-content.mjs      # 页面可见性/后台计时逻辑
+node nodeseek-watch-timer/dev/test-popup-live.mjs   # 弹窗秒表实时性（需先开一个带 --remote-debugging-port 的 Chrome）
+node nodeseek-watch-timer/dev/test-theme.mjs        # 日间/夜间切换（同上）
+node nodeseek-watch-timer/dev/test-overview.mjs     # 时长总览的进入/渲染/返回（同上）
 ```
 
-重新生成图标（需要 Python + Pillow）：`python dev/make_icons.py`
+重新生成图标（需要 Python + Pillow）：`python nodeseek-watch-timer/dev/make_icons.py`
 
-预览页由 `popup.html` 生成：`node dev/build-previews.mjs`
+预览页由 `popup.html` 生成：`node nodeseek-watch-timer/dev/build-previews.mjs`
 
 ## 已知限制
 
